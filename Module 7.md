@@ -15,13 +15,39 @@ Else
 6.	Return 0
  
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+struct eligible {
+    int age;
+    char n[50];
+};
+
+int main() {
+    struct eligible e;
+
+    scanf("%d", &e.age);
+    scanf("%s", e.n);
+    printf("Age:%d\n", e.age);
+    printf("Name:%s", e.n);
+    printf("vaccine:%d\n", e.age);
+    if (e.age <= 6) {
+        printf("eligibility:no\n");
+    } else {
+        printf("eligibility:yes\n");
+    }
+    return 0;
+}
+```
+
 
 
 Output:
 
-//paste your output here
+
+<img width="705" height="162" alt="Screenshot 2026-11-28 211659" src="https://github.com/user-attachments/assets/99c4b845-ac53-452c-9620-f38193cc36e1" />
+
+
 
 
 Result:
@@ -43,8 +69,26 @@ Algorithm:
 7.	Return 0
  
 Program:
+```
+#include<stdio.h>
 
-//type your code here
+struct numbers{
+    int a;
+    int b;
+}n;
+
+int add(struct numbers n);
+
+int main(){
+    scanf("%d %d ",&n.a,&n.b);
+    printf("%d",add(n));
+}
+
+int add(struct numbers n){
+    return n.a+n.b;
+}
+```
+
 
 
 
@@ -52,7 +96,10 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="317" height="365" alt="Screenshot 2026-11-28 212700" src="https://github.com/user-attachments/assets/d5bcf0a0-a6cd-46c9-89b5-a7a1cdb9c125" />
+
+
+
 
 
 
@@ -85,16 +132,28 @@ Use scanf to input the file name into the name array.
 5.	Return 0 to indicate successful program execution.
  
 Program:
+```
+#include <stdio.h>
+int main(){
+    FILE *file;
+    char a[100];
+    scanf("%s", a);
+    file = fopen(a, "w");
+    printf("%s File Created Successfully\n", a);
+    printf("%s File Opened\n" ,a); 
+    fclose(file);
+    printf("%s File Closed" ,a); 
+}
+```
 
-//type your code here
 
 
 
 
 Output:
 
+<img width="1155" height="380" alt="Screenshot 2026-11-28 220647" src="https://github.com/user-attachments/assets/8b42ee47-505a-4db0-b67a-d756ca18ffb4" />
 
-//paste your output here
 
 
 
@@ -132,16 +191,32 @@ Use scanf to input the file name into the name array and the number of strings i
 5.	Return 0 to indicate successful program execution.
  
 Program:
+```
+#include <stdio.h> 
 
-//type your code here
+int main(){
+    FILE *p;
+    char name[20]; 
+    int num;
+    char text[50]; 
+    scanf("%s%d",name,&num); 
+    p=fopen("name","w"); 
+    printf("%s Opened",name); 
+    for(int i=0;i<num;i++){
+        scanf("%s",text); fputs(text,p);
+    }
+    printf("\nData added Successfully");
+}
+```
+
 
 
 
 
 Output:
 
+<img width="792" height="357" alt="Screenshot 2026-11-28 220757" src="https://github.com/user-attachments/assets/0f2f2646-feb3-4bce-acdb-725c0d2d3c95" />
 
-//paste your output here
 
 
 
@@ -186,8 +261,38 @@ Algorithm:
 13.End the program by returning 0.
 
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-//type your code here
+typedef struct {
+    char subject[50];
+    int marks;
+}Student;
+
+int main() {
+    int n;
+    scanf("%d", &n);
+
+    Student *students = (Student *)malloc(n * sizeof(Student));
+
+    for (int i = 0; i < n; i++) {
+        scanf("%s", students[i].subject);
+        scanf("%d", &students[i].marks);
+    }
+
+    for (int i = 0; i < n; i++) {
+        printf("%s  %d\n", students[i].subject, students[i].marks);
+    }
+
+    free(students);
+
+    return 0;
+}
+
+```
+
 
 
 
@@ -195,7 +300,7 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="487" height="335" alt="Screenshot 2026-11-28 221012" src="https://github.com/user-attachments/assets/56725807-ffb4-4575-a323-468e983f2f28" />
 
 
 
